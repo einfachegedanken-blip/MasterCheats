@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the platform",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A digital product for sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "status": { "type": "string", "enum": ["Undetected", "Updating", "In Maintenance", "Safe"] },
+        "version": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "lastUpdate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "status"]
+    },
+    "LicenseKey": {
+      "title": "LicenseKey",
+      "description": "A purchased license key",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "key": { "type": "string" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "downloadUrl": { "type": "string" },
+        "purchasedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "key"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Available products"
+    },
+    "/licenses/{licenseId}": {
+      "schema": "LicenseKey",
+      "description": "Purchased licenses"
+    }
+  }
+}
